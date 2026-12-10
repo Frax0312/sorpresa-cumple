@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe6ee 0%, #ffd1dc 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .caja {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 32px 24px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(255, 77, 121, 0.15);
+      max-width: 360px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.2s ease;
+    }
+    .caja.rebote {
+      transform: scale(0.97);
+    }
+    .progreso {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ff4d79;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      color: #2b2b2b;
+      font-size: 22px;
+    }
+    #mensaje {
+      margin: 18px 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #4a4a4a;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      margin-top: 10px;
+      padding: 15px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 50px;
+      background: #ff4d79;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(255, 77, 121, 0.35);
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    button:active {
+      transform: scale(0.94);
+    }
+    #cartaFinal {
+      display: none;
+      text-align: left;
+      background: #fff8fa;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px dashed #ff8fa3;
+      margin-top: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #333;
+      animation: aparecer 0.6s ease forwards;
+    }
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .particula {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      animation: flotar 1.2s ease-out forwards;
+      z-index: 10;
+    }
+    @keyframes flotar {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caja" id="tarjeta">
+    <div class="progreso" id="contador">Toca para empezar</div>
+    <h2 id="titulo">Te tengo una sorpresita🎁💗</h2>
+    <div id="mensaje">Cada toque descubrirás un pedacito de lo que siento por ti.</div>
+
+    <button id="btnToque">Toca aquí✨</button>
+
+    <div id="cartaFinal">
+      <strong>¡Feliz cumpleaños Mamor💞!</strong><br><br>
+      Mamor, quiero desearte un feliz cumple y que sepas que eres muy especial para mi, cada momento, cada risa, cada broma, todo eso significa mucho para mi. Me gusta el hecho de estar otro añito de tu vida junto a ti y que sepas que estaré tambien en los proximos (incluyendo el 67) me hace muy feliz estar a tu lado. TE AMO MAMOR💞💞💞.<br><br>
+      <em>Con mucho cariño, el Maramor.</em>
+    </div>
+  </div>
+
+  <script>
+    const pasos = [
+      {
+        titulo: "1. Tu forma de ser😗✌🏻",
+        texto: "Me encanta cómo haces que cualquier día normal se sienta especial y bonito."
+      },
+      {
+        titulo: "2. Nuestros momentos🤗",
+        texto: "Cada risa, cada abrazo y cada charla contigo se vuelve lo mejor de mi semana."
+      },
+      {
+        titulo: "3. Hoy es tu día especial🥳🥳🥳",
+        texto: "Aunque no lo creas te mereces cosas muy bonitas hoy y siempre preciosa."
+      }
+    ];
+
+    let pasoActual = 0;
+
+    const btn = document.getElementById("btnToque");
+    const titulo = document.getElementById("titulo");
+    const mensaje = document.getElementById("mensaje");
+    const contador = document.getElementById("contador");
+    const tarjeta = document.getElementById("tarjeta");
+    const cartaFinal = document.getElementById("cartaFinal");
+
+    function lanzarParticulas(x, y) {
+      const simbolos = ["*", "+", "o", "♥️", "★"];
+      for (let i = 0; i < 6; i++) {
+        const particula = document.createElement("div");
+        particula.className = "particula";
+        particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+
+        const offsetX = (Math.random() - 0.5) * 90;
+        const offsetY = (Math.random() - 0.5) * 40;
+        particula.style.left = (x + offsetX) + "px";
+        particula.style.top = (y + offsetY) + "px";
+
+        document.body.appendChild(particula);
+        setTimeout(function () {
+          particula.remove();
+        }, 1200);
+      }
+    }
+
+    btn.addEventListener("click", function (e) {
+      tarjeta.classList.add("rebote");
+      setTimeout(function () {
+        tarjeta.classList.remove("rebote");
+      }, 150);
+
+      lanzarParticulas(e.clientX, e.clientY);
+
+      if (pasoActual < pasos.length) {
+        contador.textContent = "Detalle " + (pasoActual + 1) + " de " + pasos.length;
+        titulo.textContent = pasos[pasoActual].titulo;
+        mensaje.textContent = pasos[pasoActual].texto;
+
+        if (pasoActual === pasos.length - 1) {
+          btn.textContent = "Abre la sorpresa final🥺";
+        } else {
+          btn.textContent = "Sigue tocando💜";
+        }
+        pasoActual++;
+      } else {
+        contador.textContent = "SORPRESAAAAA🥳!!!";
+        titulo.textContent = "Para tu";
+        mensaje.style.display = "none";
+        btn.style.display = "none";
+        cartaFinal.style.display = "block";
+
+        lanzarParticulas(window.innerWidth / 2, window.innerHeight / 2);
+      }
+    });
+  </script>
+</body>
+</html>
